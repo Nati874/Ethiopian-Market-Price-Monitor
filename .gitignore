@@ -6,3 +6,9 @@ pgpass.conf
 runs/
 .idea/
 *.dump
+
+# Written submissions and local verification output
+Group7-Report.pdf
+CS2030-Group7-Report.pdf
+verify-local.txt
+operations-local.txt

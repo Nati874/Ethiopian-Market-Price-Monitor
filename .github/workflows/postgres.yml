@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt matplotlib
+      - run: python -m pip install -r requirements.txt
       - name: Start disposable database and test
         run: |
           sudo systemctl start postgresql
@@ -26,13 +26,11 @@ jobs:
           PGPASSWORD="$password" psql -U postgres -v ON_ERROR_STOP=1 -f setup.sql
           python offline.py > offline-ci.txt
           python ci.py
-          python report_source.py runs/*
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: postgres-evidence
           path: |
-            Group7-Report.pdf
             verify_pg.txt
             operations.txt
             offline-ci.txt
