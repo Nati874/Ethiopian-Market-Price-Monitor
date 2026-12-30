@@ -19,3 +19,14 @@ for task in ("verify_pg","operations"):
         subprocess.run([sys.executable,task+".py"],env=env,stdout=log,check=True)
     print(open(task+".txt",encoding="utf8").read())
 
+
+# Test all six role assignments on the same disposable cluster.
+from pathlib import Path
+admin_env = dict(env, PGPASSWORD=env["G7_CI_postgres"])
+for filename in ("check_design.sql", "check_queue.sql"):
+    subprocess.run(["psql", "-U", "postgres", "-v", "ON_ERROR_STOP=1", "-f", filename],
+                   env=admin_env, check=True)
+for filename in ("check_import.py", "check_reports.py", "check_access.py"):
+    subprocess.run([sys.executable, filename], env=admin_env, check=True)
+latest = max(path for path in Path("runs").iterdir() if path.is_dir())
+subprocess.run([sys.executable, "check_recovery.py", str(latest)], env=env, check=True)

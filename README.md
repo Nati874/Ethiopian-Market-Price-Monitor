@@ -76,14 +76,31 @@ Other decisions are "Follow up" and "Insufficient evidence". Use personal logins
 
 ## Assignment and test map
 
-| Member | Implementation | Evidence to demonstrate |
-|---|---|---|
-| Nardos | setup.sql base tables, keys, ERD and closure on report p.2 | Source and series uniqueness, foreign keys and constraints in design_checks.sql |
-| Getnet | ingest.py and refresh_monthly | Validated counts, two rejected fixtures and unchanged second import |
-| Beamlak | app.py reports(), monthly view | Four means, 12 matched months and excluded Q1 after a missing month |
-| Guluma | cases, file_case, resolve_case, trigger in setup.sql | verify_pg.py duplicate, rollback, blocked writer, direct SQL audit |
-| Nati | app.py CLI, login roles and grants | verify_pg.py denied actions with 42501, offline bound filter test |
-| Miraj | operations.py | Identical results, actual scan and join nodes, counts and audit history after restore |
+The table lists each member’s assignment and the shared project files to review. The branch checks were added centrally and run together on main in GitHub Actions. Each member should record their own changes, test results and explanation in a pull request.
+
+| Member | Role | Main responsibility | Implementation and evidence | Branch check |
+|---|---|---|---|---|
+| 1. Nardos | Database design | ERD, tables, relationships, keys, constraints, dependencies and normalization | Report p. 2, setup.sql and design_checks.sql | [check_design.sql](https://github.com/Nati874/Ethiopian-Market-Price-Monitor/blob/database-design/check_design.sql) |
+| 2. Getnet | Data import and validation | CSV processing, repeatable import, validation, NULL handling, rejected rows and duplicate-import test | ingest.py and the reimport check in verify_pg.py | [check_import.py](https://github.com/Nati874/Ethiopian-Market-Price-Monitor/blob/data-import/check_import.py) |
+| 3. Beamlak | SQL reports and fava analysis | Four reports, assigned quarterly rule, SQL techniques and report tests | app.py reports(), monthly view and offline.py | [check_reports.py](https://github.com/Nati874/Ethiopian-Market-Price-Monitor/blob/sql-reports/check_reports.py) |
+| 4. Guluma | Review system and transactions | Cases, queue, decisions, triggers, audit logs, concurrency and rollback | setup.sql and two-session tests in verify_pg.py | [check_queue.sql](https://github.com/Nati874/Ethiopian-Market-Price-Monitor/blob/review-system/check_queue.sql) |
+| 5. Nati | Python application and access | CLI, PostgreSQL connection, bound parameters and database roles | app.py, grants in setup.sql and permission checks in verify_pg.py | [check_access.py](https://github.com/Nati874/Ethiopian-Market-Price-Monitor/blob/python-app/check_access.py) |
+| 6. Miraj | Performance and recovery | Indexes, EXPLAIN ANALYZE, backup, restore, WAL, ethics and integration tests | operations.py, evidence/ and report p. 5 | [check_recovery.py](https://github.com/Nati874/Ethiopian-Market-Price-Monitor/blob/performance-recovery/check_recovery.py) |
+
+### Running the additional checks
+
+Fetch the branches with `git fetch origin`, then switch to the assigned branch in a clean checkout. Run the command on the same line from the project root. The SQL checks and the CLI access check require the loaded project database. Configure PGHOST, PGPORT and PGDATABASE as above. For the Python access test use a local PostgreSQL password file for the administrator. Keep credentials outside Git.
+
+| Branch | Command |
+|---|---|
+| `database-design` | `psql -U postgres -v ON_ERROR_STOP=1 -f check_design.sql` |
+| `data-import` | `python check_import.py` |
+| `sql-reports` | `python check_reports.py` |
+| `review-system` | `psql -U postgres -v ON_ERROR_STOP=1 -f check_queue.sql` |
+| `python-app` | `python check_access.py` |
+| `performance-recovery` | `python check_recovery.py` |
+
+The queue check rolls back its test rows. Identity numbers can still advance. The recovery check compares the saved execution plans and snapshots. Use operations.py for a fresh backup and restore.
 
 ## Submission checklist
 
