@@ -1,0 +1,176 @@
+Validated markets, commodities, series, observations: 327 96 119 66125
+Rejected: 0 {}
+Validated markets, commodities, series, observations: 327 96 119 66125
+Rejected: 2 {'duplicate observation': 1, 'invalid price': 1}
+PASS  Test-only duplicate and negative price rejected
+Offline SQL check | full WFP snapshot | local IDs only
+2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual
+First 492 minus second 3663 | absolute gap used for quarters
+2025-01 | Ebinat #47307 7556 | Ginnir #47419 9500 | difference -1944 | gap 1944
+2025-02 | Ebinat #48122 8842 | Ginnir #48277 9800 | difference -958 | gap 958
+2025-03 | Ebinat #48905 9475 | Ginnir #49057 9900 | difference -425 | gap 425
+2025-04 | Ebinat #49516 11066 | Ginnir #49682 10000 | difference 1066 | gap 1066
+2025-05 | Ebinat #50202 10527 | Ginnir #50357 10000 | difference 527 | gap 527
+2025-06 | Ebinat #51073 9833 | Ginnir #51210 10000 | difference -167 | gap 167
+2025-07 | Ebinat #51905 11296 | Ginnir #52039 9800 | difference 1496 | gap 1496
+2025-08 | Ebinat #52673 12499 | Ginnir #52792 9500 | difference 2999 | gap 2999
+2025-09 | Ebinat #53587 12733 | Ginnir #53652 9200 | difference 3533 | gap 3533
+2025-10 | Ebinat #54343 12529 | Ginnir #54408 9500 | difference 3029 | gap 3029
+2025-11 | Ebinat #55024 10115 | Ginnir #55089 10000 | difference 115 | gap 115
+2025-12 | Ebinat #55697 10243 | Ginnir #55815 10000 | difference 243 | gap 243
+Matched 12 | excluded none
+Complete quarters | mean absolute gap
+2025 Q1 | 1109.00 ETB per 100 KG
+2025 Q2 | 586.67 ETB per 100 KG
+2025 Q3 | 2676.00 ETB per 100 KG
+2025 Q4 | 1129.00 ETB per 100 KG
+PASS  Four quarterly means
+PASS  History, changes, per-flag coverage and directory markets
+PASS  Missing February excludes Q1 and prevents a January-March comparison
+PASS  SQL-like filter treated as data
+history 2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual
+Market ID 492
+year | month | id | market | price
+2025 | 1 | 47307 | Ebinat | 7556
+2025 | 2 | 48122 | Ebinat | 8842
+2025 | 3 | 48905 | Ebinat | 9475
+2025 | 4 | 49516 | Ebinat | 11066
+2025 | 5 | 50202 | Ebinat | 10527
+2025 | 6 | 51073 | Ebinat | 9833
+2025 | 7 | 51905 | Ebinat | 11296
+2025 | 8 | 52673 | Ebinat | 12499
+2025 | 9 | 53587 | Ebinat | 12733
+2025 | 10 | 54343 | Ebinat | 12529
+2025 | 11 | 55024 | Ebinat | 10115
+2025 | 12 | 55697 | Ebinat | 10243
+
+changes 2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual
+Market ID 492
+Absolute change >= 1000 ETB
+market | prev_year | prev_month | prev_id | prev | year | month | id | price | change
+Ebinat | 2025 | 1 | 47307 | 7556 | 2025 | 2 | 48122 | 8842 | 1286
+Ebinat | 2025 | 3 | 48905 | 9475 | 2025 | 4 | 49516 | 11066 | 1591
+Ebinat | 2025 | 6 | 51073 | 9833 | 2025 | 7 | 51905 | 11296 | 1463
+Ebinat | 2025 | 7 | 51905 | 11296 | 2025 | 8 | 52673 | 12499 | 1203
+Ebinat | 2025 | 10 | 54343 | 12529 | 2025 | 11 | 55024 | 10115 | -2414
+
+coverage 2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual, aggregate, actual,aggregate
+market_id | market | flag | months | any_selected_flag
+465 | Robit | actual | 0 | 0
+465 | Robit | actual,aggregate | 0 | 0
+465 | Robit | aggregate | 0 | 0
+467 | Abomsa | actual | 0 | 0
+467 | Abomsa | actual,aggregate | 0 | 0
+467 | Abomsa | aggregate | 0 | 0
+469 | Bati | actual | 0 | 0
+469 | Bati | actual,aggregate | 0 | 0
+469 | Bati | aggregate | 0 | 0
+475 | Kobo | actual | 0 | 0
+475 | Kobo | actual,aggregate | 0 | 0
+475 | Kobo | aggregate | 0 | 0
+482 | Baher Dar | actual | 0 | 0
+482 | Baher Dar | actual,aggregate | 0 | 0
+482 | Baher Dar | aggregate | 0 | 0
+484 | Dessie | actual | 0 | 0
+484 | Dessie | actual,aggregate | 0 | 0
+484 | Dessie | aggregate | 0 | 0
+485 | Gonder | actual | 0 | 0
+485 | Gonder | actual,aggregate | 0 | 0
+485 | Gonder | aggregate | 0 | 0
+489 | Ajeber | actual | 12 | 12
+489 | Ajeber | actual,aggregate | 0 | 12
+489 | Ajeber | aggregate | 0 | 12
+492 | Ebinat | actual | 12 | 12
+492 | Ebinat | actual,aggregate | 0 | 12
+492 | Ebinat | aggregate | 0 | 12
+496 | Mota | actual | 12 | 12
+496 | Mota | actual,aggregate | 0 | 12
+496 | Mota | aggregate | 0 | 12
+497 | Sekota | actual | 12 | 12
+497 | Sekota | actual,aggregate | 0 | 12
+497 | Sekota | aggregate | 0 | 12
+502 | Debre Markos | actual | 0 | 0
+502 | Debre Markos | actual,aggregate | 0 | 0
+502 | Debre Markos | aggregate | 0 | 0
+503 | Bure | actual | 0 | 0
+503 | Bure | actual,aggregate | 0 | 0
+503 | Bure | aggregate | 0 | 0
+504 | Debre Birhan | actual | 0 | 0
+504 | Debre Birhan | actual,aggregate | 0 | 0
+504 | Debre Birhan | aggregate | 0 | 0
+510 | Debark | actual | 12 | 12
+510 | Debark | actual,aggregate | 0 | 12
+510 | Debark | aggregate | 0 | 12
+3061 | Dejen | actual | 0 | 0
+3061 | Dejen | actual,aggregate | 0 | 0
+3061 | Dejen | aggregate | 0 | 0
+3064 | Harbu | actual | 0 | 0
+3064 | Harbu | actual,aggregate | 0 | 0
+3064 | Harbu | aggregate | 0 | 0
+3065 | Kemise | actual | 0 | 0
+3065 | Kemise | actual,aggregate | 0 | 0
+3065 | Kemise | aggregate | 0 | 0
+3066 | Masha | actual | 0 | 0
+3066 | Masha | actual,aggregate | 0 | 0
+3066 | Masha | aggregate | 0 | 0
+3067 | Mersa | actual | 0 | 0
+3067 | Mersa | actual,aggregate | 0 | 0
+3067 | Mersa | aggregate | 0 | 0
+3068 | Segno Gebeya | actual | 0 | 0
+3068 | Segno Gebeya | actual,aggregate | 0 | 0
+3068 | Segno Gebeya | aggregate | 0 | 0
+3069 | Jiga | actual | 0 | 0
+3069 | Jiga | actual,aggregate | 0 | 0
+3069 | Jiga | aggregate | 0 | 0
+3070 | Shewa Robit | actual | 0 | 0
+3070 | Shewa Robit | actual,aggregate | 0 | 0
+3070 | Shewa Robit | aggregate | 0 | 0
+3080 | Bitchena | actual | 0 | 0
+3080 | Bitchena | actual,aggregate | 0 | 0
+3080 | Bitchena | aggregate | 0 | 0
+6166 | Bistima | actual | 0 | 0
+6166 | Bistima | actual,aggregate | 0 | 0
+6166 | Bistima | aggregate | 0 | 0
+6536 | Dabat | actual | 0 | 0
+6536 | Dabat | actual,aggregate | 0 | 0
+6536 | Dabat | aggregate | 0 | 0
+6537 | Dara | actual | 0 | 0
+6537 | Dara | actual,aggregate | 0 | 0
+6537 | Dara | aggregate | 0 | 0
+6538 | Woken | actual | 0 | 0
+6538 | Woken | actual,aggregate | 0 | 0
+6538 | Woken | aggregate | 0 | 0
+7813 | Nefas Mewcha | actual | 0 | 0
+7813 | Nefas Mewcha | actual,aggregate | 0 | 0
+7813 | Nefas Mewcha | aggregate | 0 | 0
+7814 | Flakit | actual | 0 | 0
+7814 | Flakit | actual,aggregate | 0 | 0
+7814 | Flakit | aggregate | 0 | 0
+9867 | Zarima | actual | 0 | 0
+9867 | Zarima | actual,aggregate | 0 | 0
+9867 | Zarima | aggregate | 0 | 0
+9868 | Addi Arkay | actual | 0 | 0
+9868 | Addi Arkay | actual,aggregate | 0 | 0
+9868 | Addi Arkay | aggregate | 0 | 0
+10462 | Qualisa | actual | 0 | 0
+10462 | Qualisa | actual,aggregate | 0 | 0
+10462 | Qualisa | aggregate | 0 | 0
+10463 | Gela Matebiya | actual | 0 | 0
+10463 | Gela Matebiya | actual,aggregate | 0 | 0
+10463 | Gela Matebiya | aggregate | 0 | 0
+10470 | Degan | actual | 0 | 0
+10470 | Degan | actual,aggregate | 0 | 0
+10470 | Degan | aggregate | 0 | 0
+10471 | Adame | actual | 0 | 0
+10471 | Adame | actual,aggregate | 0 | 0
+10471 | Adame | aggregate | 0 | 0
+10522 | Amdework | actual | 0 | 0
+10522 | Amdework | actual,aggregate | 0 | 0
+10522 | Amdework | aggregate | 0 | 0
+10819 | Chilla | actual | 0 | 0
+10819 | Chilla | actual,aggregate | 0 | 0
+10819 | Chilla | aggregate | 0 | 0
+10820 | Keweziba | actual | 0 | 0
+10820 | Keweziba | actual,aggregate | 0 | 0
+10820 | Keweziba | aggregate | 0 | 0
+
