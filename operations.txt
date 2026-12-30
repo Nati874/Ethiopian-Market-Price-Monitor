@@ -1,0 +1,42 @@
+2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual
+Market ID 492
+year | month | id | market | price
+2025 | 1 | 49217 | Ebinat | 7556.0000000000000000
+2025 | 2 | 50013 | Ebinat | 8842.0000000000000000
+2025 | 3 | 50789 | Ebinat | 9475.0000000000000000
+2025 | 4 | 51501 | Ebinat | 11066.0000000000000000
+2025 | 5 | 52098 | Ebinat | 10527.0000000000000000
+2025 | 6 | 52947 | Ebinat | 9833.0000000000000000
+2025 | 7 | 53797 | Ebinat | 11296.0000000000000000
+2025 | 8 | 54585 | Ebinat | 12499.0000000000000000
+2025 | 9 | 55458 | Ebinat | 12733.0000000000000000
+2025 | 10 | 56209 | Ebinat | 12529.0000000000000000
+2025 | 11 | 56893 | Ebinat | 10115.0000000000000000
+2025 | 12 | 57559 | Ebinat | 10243.0000000000000000
+before 43.683 ms
+Merge Join   rows 12.0 loops 1
+WorkTable Scan   rows 0.92 loops 12
+CTE Scan   rows 12.0 loops 1
+Nested Loop   rows 12.0 loops 1
+Nested Loop   rows 65.0 loops 1
+Nested Loop   rows 65.0 loops 1
+Index Scan series series_commodity_id_unit_pricetype_currency_key rows 1.0 loops 1
+Seq Scan monthly  rows 531.0 loops 1
+Index Scan markets markets_pkey rows 1.0 loops 65
+CTE Scan   rows 12.0 loops 65
+after 3.396 ms
+Merge Join   rows 12.0 loops 1
+WorkTable Scan   rows 0.92 loops 12
+CTE Scan   rows 12.0 loops 1
+Nested Loop   rows 12.0 loops 1
+Nested Loop   rows 65.0 loops 1
+Nested Loop   rows 65.0 loops 1
+Index Scan series series_commodity_id_unit_pricetype_currency_key rows 1.0 loops 1
+Index Scan monthly g7_history_test rows 65.0 loops 1
+Index Scan markets markets_pkey rows 1.0 loops 65
+CTE Scan   rows 12.0 loops 65
+PASS 12 identical rows with and without the index
+original {'markets': 327, 'commodity': 96, 'series': 119, 'observation': 66125, 'monthly': 66125, 'cases': 1, 'audit': 1}
+restored {'markets': 327, 'commodity': 96, 'series': 119, 'observation': 66125, 'monthly': 66125, 'cases': 1, 'audit': 1}
+PASS row counts and complete review history agree in g7_test g7_restore_20261230_190312
+Files: runs\20261230_190312

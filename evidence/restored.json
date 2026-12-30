@@ -1,0 +1,33 @@
+[
+  {
+    "markets": 327,
+    "commodity": 96,
+    "series": 119,
+    "observation": 66125,
+    "monthly": 66125,
+    "cases": 1,
+    "audit": 1
+  },
+  [
+    [
+      3,
+      "2025-09-15",
+      492,
+      18,
+      "actual",
+      "12733",
+      "[TEST] Verify September Ebinat price behind Q3 mean 2676, monthly gap 3533",
+      "high",
+      "g7_checker",
+      "2026-12-30 19:03:02.948499+03:00",
+      "Follow up",
+      "[TEST] Confirm September price with market reporter",
+      "g7_checker",
+      "2026-12-30 19:03:03.003632+03:00",
+      "g7_checker",
+      "2026-12-30 19:03:03.003984+03:00",
+      "Follow up",
+      "[TEST] Confirm September price with market reporter"
+    ]
+  ]
+]

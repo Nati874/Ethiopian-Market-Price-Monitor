@@ -3,6 +3,12 @@ Shaggar Institute of Technology · CS2030 · Fall 2026 · Section A · Group 7
 
 Start in the extracted project root. Python 3.10+ is required. `python offline.py` runs the full snapshot and SQL report checks without PostgreSQL or pip. Its SQLite copy is temporary and IDs are local. See offline-results.txt for the executed output. PostgreSQL is the operational database. Group7-Report.pdf is the five-page report, including the ER diagram on page 2.
 
+## Verified PostgreSQL 19 run
+
+On 30 December 2026 an isolated local cluster loaded 66,125 prices. The repeat import added zero rows. Two competing sessions produced one committed resolution and one audit row. The restore matched all seven counts and the full history. See verify_pg.txt, operations.txt and evidence/ for the transcripts, JSON plans and snapshots. The live case is a marked test.
+
+The monthly scan switched from sequential to indexed. The market/flag filter produced 531 rows before the series join in the baseline plan. The index narrowed this to 65 rows. Both executions returned the same 12 months, taking 43.683 ms and 3.396 ms in this single run. For the measured report use python report_source.py evidence with matplotlib installed.
+
 ## Live verification options
 
 **GitHub Actions.** Push the contents of this folder to the root of the team repository, including .github/workflows/postgres.yml and .gitattributes. The workflow uses a fresh runner, creates temporary credentials, runs the scripts and uploads postgres-evidence. Check Actions for the result. A manual run is available on the default branch. Do not run ci.py against a personal database.

@@ -1,0 +1,115 @@
+Connected g7_test g7_reader
+Connected g7_test g7_checker
+Connected g7_test g7_checker
+Connected g7_test g7_loader
+Connected g7_test postgres
+Validated markets, commodities, series, observations: 327 96 119 66125
+Rejected: 0 {}
+New markets: 327
+Inserted prices: 66125 Existing: 0
+PASS duplicate keys, orphan and invalid priority blocked
+2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual
+First 492 minus second 3663 | absolute gap used for quarters
+2025-01 | Ebinat #49217 7556.0000000000000000 | Ginnir #49548 9500.0000000000000000 | difference -1944.0000000000000000 | gap 1944.0000000000000000
+2025-02 | Ebinat #50013 8842.0000000000000000 | Ginnir #50310 9800.0000000000000000 | difference -958.0000000000000000 | gap 958.0000000000000000
+2025-03 | Ebinat #50789 9475.0000000000000000 | Ginnir #51100 9900.0000000000000000 | difference -425.0000000000000000 | gap 425.0000000000000000
+2025-04 | Ebinat #51501 11066.0000000000000000 | Ginnir #51746 10000.0000000000000000 | difference 1066.0000000000000000 | gap 1066.0000000000000000
+2025-05 | Ebinat #52098 10527.0000000000000000 | Ginnir #52473 10000.0000000000000000 | difference 527.0000000000000000 | gap 527.0000000000000000
+2025-06 | Ebinat #52947 9833.0000000000000000 | Ginnir #53335 10000.0000000000000000 | difference -167.0000000000000000 | gap 167.0000000000000000
+2025-07 | Ebinat #53797 11296.0000000000000000 | Ginnir #54133 9800.0000000000000000 | difference 1496.0000000000000000 | gap 1496.0000000000000000
+2025-08 | Ebinat #54585 12499.0000000000000000 | Ginnir #54953 9500.0000000000000000 | difference 2999.0000000000000000 | gap 2999.0000000000000000
+2025-09 | Ebinat #55458 12733.0000000000000000 | Ginnir #55751 9200.0000000000000000 | difference 3533.0000000000000000 | gap 3533.0000000000000000
+2025-10 | Ebinat #56209 12529.0000000000000000 | Ginnir #56456 9500.0000000000000000 | difference 3029.0000000000000000 | gap 3029.0000000000000000
+2025-11 | Ebinat #56893 10115.0000000000000000 | Ginnir #57181 10000.0000000000000000 | difference 115.0000000000000000 | gap 115.0000000000000000
+2025-12 | Ebinat #57559 10243.0000000000000000 | Ginnir #57866 10000.0000000000000000 | difference 243.0000000000000000 | gap 243.0000000000000000
+Matched 12 | excluded none
+Complete quarters | mean absolute gap
+2025 Q1 | 1109.00 ETB per 100 KG
+2025 Q2 | 586.67 ETB per 100 KG
+2025 Q3 | 2676.00 ETB per 100 KG
+2025 Q4 | 1129.00 ETB per 100 KG
+2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual
+Market ID 492
+year | month | id | market | price
+2025 | 1 | 49217 | Ebinat | 7556.0000000000000000
+2025 | 2 | 50013 | Ebinat | 8842.0000000000000000
+2025 | 3 | 50789 | Ebinat | 9475.0000000000000000
+2025 | 4 | 51501 | Ebinat | 11066.0000000000000000
+2025 | 5 | 52098 | Ebinat | 10527.0000000000000000
+2025 | 6 | 52947 | Ebinat | 9833.0000000000000000
+2025 | 7 | 53797 | Ebinat | 11296.0000000000000000
+2025 | 8 | 54585 | Ebinat | 12499.0000000000000000
+2025 | 9 | 55458 | Ebinat | 12733.0000000000000000
+2025 | 10 | 56209 | Ebinat | 12529.0000000000000000
+2025 | 11 | 56893 | Ebinat | 10115.0000000000000000
+2025 | 12 | 57559 | Ebinat | 10243.0000000000000000
+2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual
+Market ID 492
+Absolute change >= 1000 ETB
+market | prev_year | prev_month | prev_id | prev | year | month | id | price | change
+Ebinat | 2025 | 1 | 49217 | 7556.0000000000000000 | 2025 | 2 | 50013 | 8842.0000000000000000 | 1286.0000000000000000
+Ebinat | 2025 | 3 | 50789 | 9475.0000000000000000 | 2025 | 4 | 51501 | 11066.0000000000000000 | 1591.0000000000000000
+Ebinat | 2025 | 6 | 52947 | 9833.0000000000000000 | 2025 | 7 | 53797 | 11296.0000000000000000 | 1463.0000000000000000
+Ebinat | 2025 | 7 | 53797 | 11296.0000000000000000 | 2025 | 8 | 54585 | 12499.0000000000000000 | 1203.0000000000000000
+Ebinat | 2025 | 10 | 56209 | 12529.0000000000000000 | 2025 | 11 | 56893 | 10115.0000000000000000 | -2414.0000000000000000
+2025-01 to 2025-12 | commodity 104 100 KG Retail ETB | flags actual
+market_id | market | flag | months | any_selected_flag
+465 | Robit | actual | 0 | 0
+467 | Abomsa | actual | 0 | 0
+469 | Bati | actual | 0 | 0
+475 | Kobo | actual | 0 | 0
+482 | Baher Dar | actual | 0 | 0
+484 | Dessie | actual | 0 | 0
+485 | Gonder | actual | 0 | 0
+489 | Ajeber | actual | 12 | 12
+492 | Ebinat | actual | 12 | 12
+496 | Mota | actual | 12 | 12
+497 | Sekota | actual | 12 | 12
+502 | Debre Markos | actual | 0 | 0
+503 | Bure | actual | 0 | 0
+504 | Debre Birhan | actual | 0 | 0
+510 | Debark | actual | 12 | 12
+3061 | Dejen | actual | 0 | 0
+3064 | Harbu | actual | 0 | 0
+3065 | Kemise | actual | 0 | 0
+3066 | Masha | actual | 0 | 0
+3067 | Mersa | actual | 0 | 0
+3068 | Segno Gebeya | actual | 0 | 0
+3069 | Jiga | actual | 0 | 0
+3070 | Shewa Robit | actual | 0 | 0
+3080 | Bitchena | actual | 0 | 0
+6166 | Bistima | actual | 0 | 0
+6536 | Dabat | actual | 0 | 0
+6537 | Dara | actual | 0 | 0
+6538 | Woken | actual | 0 | 0
+7813 | Nefas Mewcha | actual | 0 | 0
+7814 | Flakit | actual | 0 | 0
+9867 | Zarima | actual | 0 | 0
+9868 | Addi Arkay | actual | 0 | 0
+10462 | Qualisa | actual | 0 | 0
+10463 | Gela Matebiya | actual | 0 | 0
+10470 | Degan | actual | 0 | 0
+10471 | Adame | actual | 0 | 0
+10522 | Amdework | actual | 0 | 0
+10819 | Chilla | actual | 0 | 0
+10820 | Keweziba | actual | 0 | 0
+PASS g7_reader 42501 SELECT * FROM g7.file_case(%s,%s,%s)
+PASS g7_reader 42501 UPDATE g7.cases SET reason='x' WHERE false
+PASS g7_reader 42501 SELECT * FROM g7.queue
+PASS g7_loader 42501 SELECT * FROM g7.file_case(%s,%s,%s)
+PASS g7_loader 42501 DELETE FROM g7.cases WHERE false
+PASS g7_checker 42501 UPDATE g7.observation SET price=1 WHERE false
+PASS g7_checker 42501 UPDATE g7.audit SET decision='Keep' WHERE false
+PASS g7_checker 42501 DELETE FROM g7.audit WHERE false
+PASS g7_checker 42501 UPDATE g7.cases SET decision='Keep' WHERE false
+PASS duplicate returns existing open case 3
+PASS g7_reader 42501 SELECT g7.resolve_case(%s,%s,%s)
+PASS forced failure rolled back case and audit
+Second writer blocked then rejected
+PASS direct SQL resolution audited, temporary test rolled back
+Validated markets, commodities, series, observations: 327 96 119 66125
+Rejected: 0 {}
+New markets: 0
+Inserted prices: 0 Existing: 66125
+PASS repeat import preserves counts and history
+PASS one committed resolution, one audit row and visible analyst status 3
